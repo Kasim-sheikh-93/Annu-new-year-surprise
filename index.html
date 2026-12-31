@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4f6">
+<title>A little surprise for Annu</title>
+<style>
+:root{--pink:#f6b8c8;--rose:#b84e70;--ink:#593b48;--cream:#fff9f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#ffe1e9,#fff8f3 55%,#f8e7ed);overflow-x:hidden}
+main{width:min(92%,680px);margin:5vh auto;padding:28px 22px 36px;text-align:center;background:#ffffffd9;border:1px solid #f2cbd5;border-radius:28px;box-shadow:0 18px 55px #9b53631c}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:10px 0;color:var(--rose);line-height:1.1}
+h2{font-size:1.45rem;color:#9b5269}
+p{font-size:1.08rem;line-height:1.7}
+.small{font: .9rem Arial,sans-serif;color:#987782}
+.flowers{font-size:2.2rem;letter-spacing:8px;margin:12px 0}
+input{width:min(100%,300px);padding:14px 16px;border:1px solid #e5aabc;border-radius:14px;font-size:1.05rem;text-align:center;background:#fffafa;color:var(--ink);outline:none}
+button{margin-top:12px;border:0;border-radius:14px;padding:13px 25px;background:var(--rose);color:white;font-size:1rem;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+#error{color:#a52f51;min-height:24px;font: .9rem Arial,sans-serif}
+#surprise{display:none}
+.note{background:#fff3f6;border-radius:18px;padding:16px 18px;margin:18px 0;text-align:left}
+.line{padding:9px 0;border-bottom:1px dashed #e8c4cf}
+.line:last-child{border:0}
+footer{margin-top:24px;font: .8rem Arial,sans-serif;color:#a17c88}
+.petals{font-size:1.4rem;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+</style>
+</head>
+<body>
+<main>
+  <section id="gate">
+    <div class="flowers petals">🌷 🌹 🌷</div>
+    <p class="small">A tiny little surprise is waiting for you…</p>
+    <h1>Hey, Annuuuuu! 🎀</h1>
+    <h2>Enter your DOB to unlock</h2>
+    <p class="small">Date format: <b>DD/MM/YYYY</b><br>Example: 22/09/2009</p>
+    <input id="dob" type="password" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off" aria-label="Enter date of birth">
+    <br><button id="unlock">Unlock my surprise ✨</button>
+    <p id="error" role="status"></p>
+    <p class="small">Made with a little extra effort 💗</p>
+  </section>
+
+  <section id="surprise">
+    <div class="flowers petals">🌷 🌹 🌷 🌹 🌷</div>
+    <p class="small">A fresh year, a fresh page, and lots of duas for you</p>
+    <h1>Happy New Year,<br>Annuuuuu! 🥹💖</h1>
+    <p>May this year bring you endless happiness, peaceful days, beautiful surprises and countless reasons to smile.</p>
+    <div class="note">
+      <h2>My duas for you 🤲🏻</h2>
+      <p>May Allah bless you with good health, a peaceful heart and success in everything you work towards. May He protect you from every difficulty, guide you towards what is best, accept your duas and fill your home with happiness and barakah. May every new day bring hope, every effort bring good results, and every step take you closer to your dreams. Ameen. 🤍</p>
+      <p>May you always be surrounded by kind people, genuine smiles and moments worth remembering. I hope this year is gentle with you and gives you more than you quietly wish for. 🌙</p>
+    </div>
+    <div class="note">
+      <h2>One tiny section of silly lines 😭</h2>
+      <div class="line">Are you a notification? Because you somehow make an ordinary day interesting. 😂</div>
+      <div class="line">I was going to write something very intelligent… then my brain said, “Annu is here, act normal.” 🤧</div>
+      <div class="line">New year resolution: be less dramatic. But if you send a cute message, resolution cancelled. 😭</div>
+      <div class="line">You must be a tulip… because even this page looks happier with you in it. 🌷</div>
+    </div>
+    <p>Keep smiling, keep shining, and never forget how precious your happiness is. 🎀</p>
+    <div class="flowers">🌷 🌹 💐 🌹 🌷</div>
+    <h2>Wishing you the loveliest year ahead! ❤️</h2>
+    <p class="small">With warm wishes, always.</p>
+  </section>
+  <footer>Just a little New Year surprise, made especially for you ✨</footer>
+</main>
+<script>
+const input=document.getElementById('dob');
+const unlock=()=>{
+  const value=input.value.trim();
+  if(value==='22/09/2009'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('surprise').style.display='block';
+    document.title='Happy New Year, Annuuuuu! 🌷';
+  }else{
+    document.getElementById('error').textContent='Hmm, that doesn’t seem right. Check the format and try again 💗';
+  }
+};
+document.getElementById('unlock').addEventListener('click',unlock);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
