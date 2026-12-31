@@ -35,8 +35,8 @@ footer{margin-top:24px;font: .8rem Arial,sans-serif;color:#a17c88}
     <p class="small">A tiny little surprise is waiting for you…</p>
     <h1>Hey, Annuuuuu! 🎀</h1>
     <h2>Enter your DOB to unlock</h2>
-    <p class="small">Date format: <b>DD/MM/YYYY</b><br>Example: 22/09/2009</p>
-    <input id="dob" type="password" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off" aria-label="Enter date of birth">
+    <p class="small">Enter 8 digits in DDMMYYYY format.<br>No slash (/) needed.</p>
+    <input id="dob" type="password" inputmode="numeric" maxlength="8" placeholder="DDMMYYYY" autocomplete="off" aria-label="Enter date of birth">
     <br><button id="unlock">Unlock my surprise ✨</button>
     <p id="error" role="status"></p>
     <p class="small">Made with a little extra effort 💗</p>
@@ -67,19 +67,23 @@ footer{margin-top:24px;font: .8rem Arial,sans-serif;color:#a17c88}
   <footer>Just a little New Year surprise, made especially for you ✨</footer>
 </main>
 <script>
-const input=document.getElementById('dob');
-const unlock=()=>{
-  const value=input.value.trim();
-  if(value==='22/09/2009'){
-    document.getElementById('gate').style.display='none';
-    document.getElementById('surprise').style.display='block';
-    document.title='Happy New Year, Annuuuuu! 🌷';
-  }else{
-    document.getElementById('error').textContent='Hmm, that doesn’t seem right. Check the format and try again 💗';
+const input = document.getElementById('dob');
+
+const unlock = () => {
+  const value = input.value.trim();
+
+  if (value === '22122009') {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('surprise').style.display = 'block';
+    document.title = 'Happy New Year, Annuuuuu! 🌷';
+  } else {
+    document.getElementById('error').textContent =
+      'Hmm, that doesn’t seem right. Check the format and try again 💗';
   }
 };
-document.getElementById('unlock').addEventListener('click',unlock);
-input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-</script>
-</body>
-</html>
+
+document.getElementById('unlock').addEventListener('click', unlock);
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') unlock();
+});
